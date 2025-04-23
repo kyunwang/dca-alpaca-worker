@@ -6,13 +6,13 @@
     "deploy:production": "wrangler deploy --minify src/index.ts"
   },
   "dependencies": {
-    "@hono/zod-validator": "0.2.1",
-    "hono": "4.2.5",
-    "zod": "3.22.4"
+    "@hono/zod-validator": "0.4.3",
+    "hono": "4.7.7",
+    "zod": "3.24.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.7.0",
-    "@cloudflare/workers-types": "4.20240320.1",
-    "wrangler": "3.51.2"
+    "@biomejs/biome": "1.9.4",
+    "@cloudflare/workers-types": "4.20250423.0",
+    "wrangler": "4.13.0"
   }
 }
