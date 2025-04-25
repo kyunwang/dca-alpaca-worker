@@ -3,7 +3,7 @@ dist
 wrangler*
 .wrangler
 !wrangler.example.toml
-.dev.vars
+.dev.vars*
 
 # Change them to your taste:
 package-lock.json
