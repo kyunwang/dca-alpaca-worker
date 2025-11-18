@@ -15,6 +15,10 @@ export const StockConfigParser = z.object({
 	notional: z.union([z.string(), z.number()]),
 	enabled: z.boolean().default(true),
 	schedule: z.array(WeekdayParser),
+	broker: z.string().default("alpaca").optional(),
+	executionTime: z.string().optional().describe(
+		"Optional execution time in HH:MM format (e.g., '09:30'). If not provided, uses the cron trigger time.",
+	),
 	// schedule: z.string(),
 	// .regex(
 	// 	/^((((\d+,)+\d+|(\d+(\/|-|#)\d+)|\d+L?|\*(\/\d+)?|L(-\d+)?|\?|[A-Z]{3}(-[A-Z]{3})?) ?){5,7})|(@(annually|yearly|monthly|weekly|daily|hourly|reboot))|(@every (\d+(ns|us|µs|ms|s|m|h))+)$/,
@@ -26,8 +30,8 @@ export const StockConfigParser = z.object({
 // Currently only supporting notional
 export const OrderParser = z.object({
 	symbol: z.string(),
-	// qty: z.string().optional(),
-	notional: z.union([z.string(), z.number()]),
+	qty: z.union([z.string(), z.number()]).optional(),
+	notional: z.union([z.string(), z.number()]).optional(),
 	side: z.enum(["buy", "sell"]).default("buy"),
 	type: z
 		.enum(["market", "limit", "stop", "stop_limit", "trailing_stop"])

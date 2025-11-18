@@ -18,6 +18,9 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*+*+*+*+*"
 ```
 
 
+
+
+
 A bit less control as we'll be relying on the Cron Trigger only (e.g. no individual cronjob per stock setup)
 
 
@@ -41,3 +44,21 @@ Maybe Durable Objects will get an free tier when it's out of Beta, then we would
 Potentially even scheduling an oneoff order, crazy right...
 
 API reference: https://docs.alpaca.markets/reference/authentication-2 
+
+
+## Deployment
+
+### Environment variables
+
+For local development you can use .dev.vars.*
+These however will not be taken when deploying to the Cloudflare Workers.
+
+Those should be put into the respective fields in the `wrangler.toml`
+
+Alternatively you can enter them in the Cloudflare Dashboard
+
+```bash
+pnpm deploy:staging
+
+pnpm deploy:production
+```
