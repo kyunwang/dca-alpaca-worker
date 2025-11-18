@@ -10,7 +10,12 @@ npm run deploy
 
 npx wrangler dev:cron
 
+
+```bash
 curl "http://localhost:8787/__scheduled?cron=*+*+*+*+*"
+
+curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*+*+*+*+*"
+```
 
 
 A bit less control as we'll be relying on the Cron Trigger only (e.g. no individual cronjob per stock setup)

@@ -1,5 +1,5 @@
 import { zValidator } from "@hono/zod-validator";
-import { Hono } from "hono";
+import { Context, Hono } from "hono";
 
 import { OrderParser, StockConfigParser } from "../schemas/objects";
 import { doesStockExist, getStocksForToday } from "../utils";
@@ -36,6 +36,7 @@ app.post("/order", zValidator("json", OrderParser), async (c) => {
 });
 
 app.post("/order/dca", async (c) => {
+app.post("/order/dca", async (c: Context) => {
 	const stocksArray = JSON.parse(await c.env.DB_ALPACA_DCA.get("STOCKS")) || [];
 
 	const dcaStocks = getStocksForToday(stocksArray);
