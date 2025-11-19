@@ -60,11 +60,10 @@ export default {
 
 		try {
 			// Use service binding if available (production/staging), otherwise use regular fetch (local dev)
-			const fetcher = env.BINDING_ALPACA_DCA.fetch || fetch;
 
 			logger.debug("Calling DCA endpoint", { endpoint: env.DCA_ENDPOINT });
 
-			const res = await fetcher(env.DCA_ENDPOINT, {
+			const res = await env.BINDING_ALPACA_DCA.fetch(env.DCA_ENDPOINT, {
 				method: "POST",
 				headers: {
 					Authorization: `Bearer ${env.WORKER_API_TOKEN}`,
